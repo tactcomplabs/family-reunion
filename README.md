@@ -1,4 +1,5 @@
 # Family Reunion
+![dune](imgs/family-reunion.jpeg)
 
 Family Reunion is a collection of chiplet simulation experiments for the DoE MEERCAT/DeCoDe effort
 
