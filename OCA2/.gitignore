@@ -1,0 +1,10 @@
+# build products
+*.o
+*.exe
+fw/*/smu_*_smc
+fw/*/smu_*_sep
+# simulation output
+run/
+stats.*.csv
+och_sep_ss_*.log
+__pycache__/
