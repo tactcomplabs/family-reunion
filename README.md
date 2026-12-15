@@ -19,10 +19,24 @@ There are several packages required for these full chiplet simulations to run.  
 * Modred - https://github.com/tactcomplabs/mordred
 * Prydwen - https://github.com/tactcomplabs/prydwen
 * SST-OCA - https://github.com/tactcomplabs/sst-oca
+* Verilator-SST - https://github.com/tactcomplabs/verilator-sst (OCA-RTL only)
 
 ## Test Layout
 
 ### OCA
+
+[`OCA/`](OCA): three chiplets on a Mordred mesh. A Rev RV64GC compute die runs out of a memHierarchy memory die,
+and an OCA SMC/SEP management die boots it through a shared mailbox.
+
+### OCA2
+
+[`OCA2/`](OCA2): five chiplets. Two Rev compute dies and two memory dies are booted by one OCA SMC/SEP die.
+
+### OCA-RTL
+
+[`OCA-RTL/`](OCA-RTL): the OCA model with the Rev compute die replaced by the picorv32 RTL, run cycle by cycle
+under VerilatorSST. A small bridge component (`picobridge.PicoMemBridge`) maps picorv32's native memory bus onto
+SST StandardMem, so every fetch, load and store crosses the die-to-die network.
 
 ## Acknowledgements
 
