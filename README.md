@@ -28,15 +28,22 @@ There are several packages required for these full chiplet simulations to run.  
 [`OCA/`](OCA): three chiplets on a Mordred mesh. A Rev RV64GC compute die runs out of a memHierarchy memory die,
 and an OCA SMC/SEP management die boots it through a shared mailbox.
 
+![OCA](imgs/OCA.png)
+
 ### OCA2
 
 [`OCA2/`](OCA2): five chiplets. Two Rev compute dies and two memory dies are booted by one OCA SMC/SEP die.
+
+![OCA](imgs/OCA2.png)
 
 ### OCA-RTL
 
 [`OCA-RTL/`](OCA-RTL): the OCA model with the Rev compute die replaced by the picorv32 RTL, run cycle by cycle
 under VerilatorSST. A small bridge component (`picobridge.PicoMemBridge`) maps picorv32's native memory bus onto
 SST StandardMem, so every fetch, load and store crosses the die-to-die network.
+
+![OCA](imgs/OCA-RTL.png)
+
 
 ## Acknowledgements
 
