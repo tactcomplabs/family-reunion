@@ -19,7 +19,7 @@ There are several packages required for these full chiplet simulations to run.  
 * Modred - https://github.com/tactcomplabs/mordred
 * Prydwen - https://github.com/tactcomplabs/prydwen
 * SST-OCA - https://github.com/tactcomplabs/sst-oca
-* Verilator-SST - https://github.com/tactcomplabs/verilator-sst (OCA-RTL only)
+* Verilator-SST - https://github.com/tactcomplabs/verilator-sst (OCA-RTL and OCA-NVDLA; OCA-NVDLA needs `-DENABLE_NVDLA_TEST=ON`)
 
 ## Test Layout
 
@@ -43,6 +43,15 @@ under VerilatorSST. A small bridge component (`picobridge.PicoMemBridge`) maps p
 SST StandardMem, so every fetch, load and store crosses the die-to-die network.
 
 ![OCA](imgs/OCA-RTL.png)
+
+### OCA-NVDLA
+
+[`OCA-NVDLA/`](OCA-NVDLA): the OCA2 model with the second Rev compute die replaced by the NVDLA `nv_small` RTL,
+run cycle by cycle under VerilatorSST. A bridge component (`nvdlabridge.NvdlaCsbBridge`) exposes NVDLA's CSB
+register bus as a memory-mapped target on the network. OCA boots the Rev host, which probes and programs the
+NVDLA over the die-to-die network and uses MEM1, the NVDLA die's memory, as a shared buffer.
+
+![OCA](imgs/OCA-NVDLA.png)
 
 
 ## Acknowledgements
